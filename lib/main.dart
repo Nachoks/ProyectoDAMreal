@@ -24,14 +24,14 @@ class MyApp extends StatelessWidget {
         fontFamily: 'Courier',
 
         colorScheme: ColorScheme.fromSeed(
-          seedColor: const Color(0xFFD32F2F), // Rojo Pokédex
+          seedColor: const Color(0xFFD32F2F),
           primary: const Color(0xFFD32F2F),
-          secondary: const Color(0xFFFFDE00), // Amarillo UI
-          surface: const Color(0xFFF8F9FA), // Background
-          onSurface: const Color(0xFF212121), // Color del texto sobre el fondo
+          secondary: const Color(0xFFFFDE00),
+          surface: const Color(0xFFF8F9FA),
+          onSurface: const Color(0xFF212121),
         ),
 
-        // 1. APP BAR
+        //APP BAR
         appBarTheme: const AppBarTheme(
           backgroundColor: Color(0xFFD32F2F),
           foregroundColor: Colors.white,
@@ -40,8 +40,7 @@ class MyApp extends StatelessWidget {
           shape: Border(bottom: BorderSide(color: Colors.black, width: 2)),
         ),
 
-        // 2. CORRECCIÓN 2: CARD THEME
-        // Si te sigue dando error aquí, avísame, pero con la sintaxis estándar debería funcionar.
+        //CARDS
         cardTheme: const CardThemeData(
           color: Colors.white,
           elevation: 4,
@@ -52,7 +51,7 @@ class MyApp extends StatelessWidget {
           ),
         ),
 
-        // 3. INPUTS
+        //INPUTS
         inputDecorationTheme: InputDecorationTheme(
           filled: true,
           fillColor: Colors.white,
@@ -65,17 +64,12 @@ class MyApp extends StatelessWidget {
       home: StreamBuilder<User?>(
         stream: AuthService().authStateChanges,
         builder: (context, snapshot) {
-          // 1. Si está esperando respuesta, pantalla de carga
           if (snapshot.connectionState == ConnectionState.waiting) {
             return const Center(child: CircularProgressIndicator());
           }
-
-          // 2. Si hay datos (usuario existe), vamos al HOME
           if (snapshot.hasData) {
             return const Home(title: 'Pokéventos');
           }
-
-          // 3. Si no hay datos, vamos al LOGIN
           return const LoginScreen();
         },
       ),

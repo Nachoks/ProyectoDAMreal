@@ -21,7 +21,7 @@ class _AddEventScreenState extends State<AddEventScreen> {
 
   // Variables de estado
   DateTime _selectedDate = DateTime.now();
-  String _selectedCategory = 'Charla'; // Valor por defecto
+  String _selectedCategory = 'Charla';
   bool _isLoading = false;
 
   // Las opciones fijas del requerimiento
@@ -37,7 +37,6 @@ class _AddEventScreenState extends State<AddEventScreen> {
     final loadedCategories = await _firestoreService.getCategoryNames();
     setState(() {
       _categories = loadedCategories;
-      // Aseguramos que la categoría seleccionada por defecto sea la primera cargada
       if (_categories.isNotEmpty) {
         _selectedCategory = _categories.first;
       }
@@ -46,14 +45,12 @@ class _AddEventScreenState extends State<AddEventScreen> {
 
   // Función para seleccionar Fecha y Hora
   Future<void> _pickDateTime() async {
-    // 1. Elegir Fecha
     final DateTime? date = await showDatePicker(
       context: context,
       initialDate: _selectedDate,
       firstDate: DateTime.now(),
       lastDate: DateTime(2030),
       builder: (context, child) {
-        // Personalizamos el calendario para que sea ROJO (Tema App)
         return Theme(
           data: Theme.of(context).copyWith(
             colorScheme: const ColorScheme.light(
@@ -68,7 +65,7 @@ class _AddEventScreenState extends State<AddEventScreen> {
     );
     if (date == null) return;
 
-    // 2. Elegir Hora
+    // Elegir Hora
     if (!mounted) return;
     final TimeOfDay? time = await showTimePicker(
       context: context,
@@ -76,7 +73,7 @@ class _AddEventScreenState extends State<AddEventScreen> {
     );
     if (time == null) return;
 
-    // 3. Combinar Fecha + Hora
+    // Combinar Fecha + Hora
     setState(() {
       _selectedDate =
           DateTime(date.year, date.month, date.day, time.hour, time.minute);
@@ -93,24 +90,21 @@ class _AddEventScreenState extends State<AddEventScreen> {
       final user = FirebaseAuth.instance.currentUser;
       if (user == null) return;
 
-      // 1. Crear el objeto Evento (Usando nuestro Modelo)
       final newEvent = Event(
         title: _titleController.text.trim(),
         location: _locationController.text.trim(),
         date: _selectedDate,
         category: _selectedCategory,
-        userId: user.uid, // Importante para saber quién lo creó
+        userId: user.uid,
       );
 
-      // 2. Guardar en Firebase (Colección 'events')
       await FirebaseFirestore.instance
           .collection('events')
           .add(newEvent.toMap());
 
       if (!mounted) return;
 
-      // 3. Volver atrás y mostrar éxito
-      Navigator.pop(context); // Cierra la pantalla
+      Navigator.pop(context);
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
           content: Text("¡Evento registrado en la Pokédex!"),
@@ -132,29 +126,26 @@ class _AddEventScreenState extends State<AddEventScreen> {
       appBar: AppBar(title: const Text("Nuevo Evento")),
       body: Stack(
         children: [
-          // FONDO: Mapa Pokemon
           Positioned.fill(
             child: Image.asset(
-              "assets/images/new.jpg", // Asegúrate de tener esta imagen
+              "assets/images/new.jpg",
               fit: BoxFit.cover,
             ),
           ),
 
-          // FORMULARIO: Caja blanca flotante
+          //Formulario
           Center(
             child: SingleChildScrollView(
               padding: const EdgeInsets.all(16),
               child: Card(
-                // El Card ya tiene el estilo Retro definido en main.dart
                 child: Padding(
                   padding: const EdgeInsets.all(20.0),
                   child: Form(
                     key: _formKey,
                     child: Column(
-                      mainAxisSize: MainAxisSize.min, // Se ajusta al contenido
+                      mainAxisSize: MainAxisSize.min,
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
-                        // Título del Formulario
                         const Text(
                           "REGISTRAR MISIÓN",
                           textAlign: TextAlign.center,
@@ -166,7 +157,6 @@ class _AddEventScreenState extends State<AddEventScreen> {
                         const Divider(thickness: 2, color: Colors.black),
                         const SizedBox(height: 20),
 
-                        // 1. TÍTULO
                         TextFormField(
                           controller: _titleController,
                           decoration: const InputDecoration(
@@ -176,7 +166,6 @@ class _AddEventScreenState extends State<AddEventScreen> {
                         ),
                         const SizedBox(height: 16),
 
-                        // 2. LUGAR
                         TextFormField(
                           controller: _locationController,
                           decoration: const InputDecoration(
@@ -186,7 +175,6 @@ class _AddEventScreenState extends State<AddEventScreen> {
                         ),
                         const SizedBox(height: 16),
 
-                        // 3. CATEGORÍA (Dropdown)
                         DropdownButtonFormField<String>(
                           initialValue: _selectedCategory,
                           decoration: const InputDecoration(
@@ -204,7 +192,6 @@ class _AddEventScreenState extends State<AddEventScreen> {
                         ),
                         const SizedBox(height: 16),
 
-                        // 4. FECHA (Selector)
                         InkWell(
                           onTap: _pickDateTime,
                           child: InputDecorator(
@@ -221,7 +208,7 @@ class _AddEventScreenState extends State<AddEventScreen> {
                         ),
                         const SizedBox(height: 24),
 
-                        // 5. BOTÓN GUARDAR
+                        //BOTÓN GUARDAR
                         SizedBox(
                           height: 50,
                           child: ElevatedButton(

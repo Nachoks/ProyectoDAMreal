@@ -14,6 +14,14 @@
       },
       "oauth_client": [
         {
+          "client_id": "747220267434-2a2kbrumv8jdm2gntbf64b9ck7rgudvf.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.eventos",
+            "certificate_hash": "41fb6ae27004aa076225b131e38e74dbdca4aa7b"
+          }
+        },
+        {
           "client_id": "747220267434-cjmgnkeg7sdvevfm0ffk48d3jtj8sm3l.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {

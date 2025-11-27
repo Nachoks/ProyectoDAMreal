@@ -24,7 +24,6 @@ class _HomeState extends State<Home> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      // APP BAR
       appBar: AppBar(
         title: Text(widget.title),
         actions: [
@@ -40,22 +39,17 @@ class _HomeState extends State<Home> {
           ),
         ],
       ),
-
-      // CUERPO
       body: Container(
-        // Fondo con imagen repetida (Textura)
         decoration: const BoxDecoration(
           image: DecorationImage(
             image: AssetImage("assets/images/texture.jpg"),
             repeat: ImageRepeat.repeat,
           ),
         ),
-
-        // LISTA CONECTADA A FIREBASE
         child: StreamBuilder<QuerySnapshot>(
           stream: _showOnlyMyEvents
               ? FirebaseFirestore.instance
-                  .collection('events') // Nombre de colección en inglés
+                  .collection('events')
                   .where('userId', isEqualTo: currentUserId)
                   .snapshots()
               : FirebaseFirestore.instance
@@ -87,7 +81,6 @@ class _HomeState extends State<Home> {
                 final doc = snapshot.data!.docs[index];
                 final event = Event.fromFirestore(doc);
 
-                // Asignamos imagen manual según categoría (luego lo mejoraremos)
                 String cardImage = 'assets/images/coloquio.jpg';
 
                 if (event.category == 'Charla') {
@@ -128,8 +121,6 @@ class _HomeState extends State<Home> {
           },
         ),
       ),
-
-      // BOTÓN FLOTANTE (Sin navegación aún)
       floatingActionButton: FloatingActionButton(
         onPressed: () {
           final route =
